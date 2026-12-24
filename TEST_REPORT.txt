@@ -1,0 +1,15 @@
+JARVIS Local 3.0.2 — Verification
+=================================
+55 Python unit tests passed: 48 existing + 7 new remote text-chat consent tests.
+New tests: explicit grant, persistence, model/endpoint scope, rejection of grant via
+ordinary settings, reset, voice auto-send and ongoing separate screen consent.
+Synthetic UI also verifies the remember-consent button and avoiding repeat dialogs.
+Fixed the root cause of Windows WinError 32 when removing temporary SQLite files:
+the sqlite3 transaction context manager does not close connections. Both chat/memory
+and reminder storage now close in a finally block, including on exceptions.
+Regression tests retain explicit connection references, verify that they cannot
+be used after each operation, verify transaction commit/rollback, and exercise
+all public database operations, then unlink the database.
+Python compile, Node syntax and synthetic DOM/bridge smoke checks passed.
+Tests were run on the Linux development environment, not on the user's Windows PC.
+Real Windows GUI, microphone, model inference and Gemini calls remain device-side tests.
